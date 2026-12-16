@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برنامج المشي الياباني ٣٠ دقيقة</title>
+<link href="fonts/tajawal.css" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1838;--bg2:#17224a;--ink:#f4f1ea;--mut:#a9b3d6;--slow:#6f8fff;--fast:#ff3b3f;--line:#26336a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Tajawal",Tahoma,sans-serif;overflow-x:clip;transition:background .6s}
+body.fast{--bg:#2a0f1c}
+main{max-width:520px;min-height:100%;margin:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:10px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:19px;font-weight:700;margin:0;line-height:1.2}
+.chips{display:flex;gap:5px;white-space:nowrap}
+.chip{display:flex;align-items:center;gap:5px;font-size:12px;background:var(--bg2);border-radius:999px;padding:4px 9px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--slow)}.chip.f i{background:var(--fast)}.chip.t i{background:var(--ink)}
+.dial{position:relative;width:min(94%,42vh,340px);aspect-ratio:1;margin:4px auto 0}
+.dial svg{width:100%;height:100%;display:block;overflow:visible}
+#trk,#arc,#red{fill:none;stroke-width:8}
+#trk{stroke:#ffffff10}
+#red{stroke:var(--fast);opacity:.3}
+#arc{stroke:url(#ag);stroke-linecap:round}
+.tk line{stroke:#7f8bbb;stroke-width:1}.tk line.md{stroke:#c9cfe6;stroke-width:1.6}.tk line.mj{stroke:#fff;stroke-width:2.8;stroke-linecap:round}
+.tk text{fill:var(--ink);font:700 14px "Tajawal",sans-serif;text-anchor:middle;dominant-baseline:central}
+#nd{transform-origin:100px 100px;transition:transform .3s linear}
+.st-g1{stop-color:#22306a}.st-g2{stop-color:#060a1f}
+body.fast .st-g1{stop-color:#521629}body.fast .st-g2{stop-color:#13040a}
+.ag1{stop-color:#4fd1ff}.ag2{stop-color:#7d6bff}
+body.fast .ag1{stop-color:#ffb02e}body.fast .ag2{stop-color:#ff2d55}
+.bz1{stop-color:#7d8cc9}.bz2{stop-color:#0b1030}
+body.fast .bz1{stop-color:#d9707e}body.fast .bz2{stop-color:#1c0610}
+.in{position:absolute;left:0;right:0;bottom:6%;display:grid;justify-items:center;gap:4px;text-align:center}
+#ph{font-size:12px;font-weight:700;background:var(--slow);color:#0b1030;border-radius:999px;padding:2px 12px;transition:background .6s}
+body.fast #ph{background:var(--fast);color:#fff}
+#cd{font-size:clamp(26px,7.5vw,32px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;direction:ltr;background:#03061a;border:1px solid #2c3870;border-radius:10px;padding:6px 14px 4px;color:#9fe8ff;text-shadow:0 0 8px #4fd1ff88;box-shadow:inset 0 0 12px #000}
+body.fast #cd{color:#ffd0d1;border-color:#6a2030;text-shadow:0 0 8px #ff2d5588}
+#nx{color:var(--mut);font-size:11px;font-weight:300}
+body.fast #nx{color:#ffe1e2}
+.btns{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+button{font:inherit;font-weight:500;min-height:48px;border-radius:14px;font-size:15px;border:0;background:var(--bg2);color:var(--ink);cursor:pointer}
+button.go{background:var(--fast);color:#fff;font-size:16px;font-weight:700}
+body.fast button.go{background:var(--ink);color:#2a0f1c}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tl{display:flex;height:14px;gap:3px;position:relative}
+.tl i{flex:1;border-radius:4px;background:var(--slow);opacity:.35}
+.tl i.f{background:var(--fast)}
+.tl i.done{opacity:1}.tl i.now{opacity:1;outline:2px solid var(--ink);outline-offset:1px}
+.ax{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:-4px}
+.ax b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.opt{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--mut);font-size:13px}
+.opt label{display:flex;align-items:center;gap:6px}
+.opt input{width:20px;height:20px;accent-color:var(--fast)}
+#msg{font-size:12px;color:var(--mut);margin:0;text-align:center}
+.sm{font-size:12px;color:var(--mut);margin:0;display:flex;justify-content:center;gap:16px;flex-wrap:wrap}.sm b{color:var(--ink)}
+details{font-size:13px;color:var(--mut)}
+summary{cursor:pointer;color:var(--ink);min-height:32px}
+details p{margin:4px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.log{background:var(--bg2);border-radius:16px;padding:12px;display:grid;gap:8px}
+.lh{display:flex;justify-content:space-between;align-items:baseline}
+.lh h2{font-size:16px;margin:0}.lh span{color:var(--mut);font-size:13px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.wk div{font-size:11px;color:var(--mut)}
+.wk b{display:grid;place-items:center;aspect-ratio:1;max-width:32px;margin:2px auto 0;border-radius:50%;border:1.5px solid var(--line);font-size:13px;color:var(--ink)}
+.wk .on b{background:var(--fast);border-color:var(--fast)}
+.wk .td b{border-color:var(--ink)}
+.gb{height:4px;border-radius:4px;background:var(--line);overflow:hidden}.gb i{display:block;height:100%;background:var(--fast);transition:width .5s}
+#hist{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px}
+#hist li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:4px}
+#hist button{min-height:32px;padding:0 10px;font-size:12px;border-radius:10px;background:transparent;color:var(--mut)}
+#lnote{font-size:12px;color:var(--mut);margin:0}
+#done{display:flex;gap:8px}#done button{flex:1;min-height:40px;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<header><h1>المشي الياباني</h1>
+  <div class="chips"><span class="chip"><i></i>٣ بطيء</span><span class="chip f"><i></i>٣ سريع</span><span class="chip t"><i></i>٣٠ د</span></div>
+</header>
+
+<div class="dial">
+  <svg viewBox="0 0 200 200">
+    <defs>
+      <radialGradient id="fg" cx="50%" cy="35%" r="65%"><stop offset="0" class="st-g1"/><stop offset="1" class="st-g2"/></radialGradient>
+      <linearGradient id="bz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="bz1"/><stop offset=".55" class="bz2"/><stop offset="1" class="bz1" stop-opacity=".5"/></linearGradient>
+      <linearGradient id="ag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="ag1"/><stop offset="1" class="ag2"/></linearGradient>
+      <linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#ff6a2a"/><stop offset="1" stop-color="#c2210f"/></linearGradient>
+      <radialGradient id="hg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#8a94c4"/><stop offset="1" stop-color="#0b1030"/></radialGradient>
+      <filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-opacity=".7"/></filter>
+    </defs>
+    <circle cx="100" cy="100" r="99.5" fill="url(#bz)"/>
+    <circle cx="100" cy="100" r="95.5" fill="url(#fg)" stroke="#000" stroke-opacity=".5"/>
+    <circle cx="100" cy="100" r="66" fill="none" stroke="#ffffff08" stroke-width="1"/>
+    <circle id="trk" cx="100" cy="100" r="85" transform="rotate(135 100 100)"/>
+    <circle id="red" cx="100" cy="100" r="85" transform="rotate(135 100 100)"/>
+    <circle id="arc" cx="100" cy="100" r="85" transform="rotate(135 100 100)" filter="url(#gl)"/>
+    <g class="tk" id="tk"></g>
+    <g id="nd" filter="url(#sh)"><polygon points="100,24 102.8,98 100,114 97.2,98" fill="url(#ng)"/></g>
+    <circle cx="100" cy="100" r="9.5" fill="url(#hg)" stroke="#ff6a2a" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="2.8" fill="#ffd27a"/>
+  </svg>
+  <div class="in"><div id="ph">مشي بطيء</div><div id="cd">03:00</div><div id="nx">التالي: مشي سريع</div></div>
+</div>
+
+<div class="btns">
+  <button class="go" id="go">ابدأ</button>
+  <button id="sk">تخطَّ</button>
+  <button id="rs">إعادة</button>
+</div>
+
+<div class="tl" id="tl"></div>
+<div class="ax"><span>مضى <b id="el">00:00</b></span><span>المرحلة <b id="sg">1/10</b></span><span>متبقٍ <b id="rm">30:00</b></span></div>
+
+<p id="msg">يعمل والشاشة مقفلة، ارفع صوت الوسائط قبل البدء</p>
+
+<section class="log">
+  <div class="lh"><h2>سجلّ الجلسات</h2><span id="wkc">٠ من ٤ هذا الأسبوع</span></div>
+  <div class="gb"><i id="wkb" style="width:0"></i></div>
+  <div class="wk" id="wk"></div>
+  <p class="sm"><span>أسابيع متتالية <b id="stk">0</b></span><span>هذا الشهر <b id="mon">0</b></span><span>الكل <b id="tot">0</b></span></p>
+  <details>
+    <summary>آخر الجلسات والتسجيل اليدوي</summary>
+    <div id="done"><button id="add">سجّل جلسة اليوم يدوياً</button></div>
+    <ul id="hist"></ul>
+    <p id="lnote">تُسجَّل الجلسة تلقائياً عند إكمال الثلاثين دقيقة.</p>
+  </details>
+</section>
+
+<details>
+  <summary>الإعدادات والنصائح</summary>
+  <div class="opt">
+    <label><input type="checkbox" id="tick" checked> عدّ تنازلي صوتي قبل كل مرحلة</label>
+    <label><input type="checkbox" id="vib" checked> اهتزاز</label>
+  </div>
+  <p><b>بطيء:</b> نحو ٤٠٪ من جهدك، تتكلم بسهولة.</p>
+  <p><b>سريع:</b> نحو ٧٠٪ من جهدك، خطوات أوسع وذراعان تتحركان.</p>
+  <p><b>الصوت:</b> أربع نغمات منخفضة = مشي بطيء. نغمات حادة متتالية = مشي سريع. ثلاث نقرات = باقي ٣ ثوانٍ.</p>
+</details>
+</main>
+
+<script>
+{
+const T=1800,D=180,P=[];
+for(let a=0;a<T;a+=D)P.push({k:(a/D)%2?'f':'s',a});
+const N={s:'مشي بطيء',f:'مشي سريع'};
+const $=i=>document.getElementById(i);
+const arc=$('arc'),C=2*Math.PI*85,G=C*.75;
+$('trk').style.strokeDasharray=G+' '+C;
+$('red').style.strokeDasharray='0 '+(G*5/6)+' '+(G/6)+' '+C;
+{let h='';const P2=(r,a)=>[(100+r*Math.sin(a*Math.PI/180)).toFixed(2),(100-r*Math.cos(a*Math.PI/180)).toFixed(2)];
+for(let i=0;i<=36;i++){const a=-135+i*7.5,c=i%12==0?'mj':i%6==0?'md':'',r0=c=='mj'?67:c=='md'?70:73,[x1,y1]=P2(r0,a),[x2,y2]=P2(78,a);
+h+=`<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;if(c=='mj'){const[tx,ty]=P2(55,a);h+=`<text x="${tx}" y="${ty}">${i/12}</text>`}}
+$('tk').innerHTML=h}
+const nd=$('nd');
+const fm=s=>{s=Math.max(0,s|0);return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+$('tl').innerHTML=P.map(p=>`<i class="${p.k}"></i>`).join('');
+const bars=[...document.querySelectorAll('.tl i')];
+
+/* 30-minute audio track with every alert built in, so it keeps sounding when the screen is locked */
+const SR=8000;
+function track(tick){
+  const n=(T+4)*SR,b=new Uint8Array(44+n),v=new DataView(b.buffer);
+  const w=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
+  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,SR,true);v.setUint32(28,SR,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
+  b.fill(128,44);
+  const tone=(t,f,d)=>{const s=Math.round(t*SR),m=Math.round(d*SR);for(let i=0;i<m&&s+i<n;i++){const x=2*Math.PI*f*i/SR,e=Math.min(1,i/80,(m-i)/80);
+    let y=Math.sin(x)+.35*Math.sin(3*x)+.15*Math.sin(5*x);y=Math.max(-1,Math.min(1,y*1.6));b[44+s+i]=128+Math.round(126*e*y)}};
+  P.forEach(p=>{
+    if(p.k=='s'){tone(p.a,620,.55);tone(p.a+.75,620,.55);tone(p.a+1.6,620,.55);tone(p.a+2.35,620,.55)}
+    else for(let i=0;i<5;i++){tone(p.a+i*.3,1250,.2);tone(p.a+1.8+i*.3,1250,.2)}
+    if(tick&&p.a>0)for(let j=3;j>=1;j--)tone(p.a-j,1000,.12);
+  });
+  if(tick)for(let j=3;j>=1;j--)tone(T-j,1000,.12);
+  [880,1100,1320,1760].forEach((f,i)=>tone(T+i*.45,f,i==3?1.2:.4));
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}));
+}
+
+const au=new Audio();au.preload='auto';
+let built=null,run=false,base=window.claude?.hot?.data?.el||0,t0=0,useClock=false,last=-1;
+window.claude?.hot?.snapshot?.(()=>({el:now()}));
+function now(){if(!run)return base;return useClock?base+(Date.now()-t0)/1000:au.currentTime}
+const idx=e=>Math.min(P.length-1,Math.floor(e/D));
+
+function vib(k){if($('vib').checked)try{navigator.vibrate?.(k=='f'?[500,150,500,150,500,150,500]:[900,200,900])}catch(e){}}
+
+function media(){
+  if(!('mediaSession' in navigator))return;
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:'المشي الياباني ٣٠ دقيقة',artist:'٣ بطيء · ٣ سريع'});
+  navigator.mediaSession.setActionHandler('play',()=>{if(!run)toggle()});
+  navigator.mediaSession.setActionHandler('pause',()=>{if(run)toggle()})}catch(e){}
+}
+
+function draw(){
+  let e=now(),done=e>=T;
+  if(done){e=T;if(run&&(useClock||au.ended||au.currentTime>=T+3.9)){run=false;base=T;$('go').textContent='ابدأ من جديد';window.Android?.stop();logSave()}}
+  const i=idx(e),p=P[i];
+  if(i!==last){if(last>=0&&run&&!done)vib(p.k);last=i}
+  bars.forEach((l,j)=>{l.classList.toggle('done',j<i||done);l.classList.toggle('now',j===i&&!done)});
+  document.body.classList.toggle('fast',p.k=='f'&&!done);
+  const left=done?0:p.a+D-e;
+  $('ph').textContent=done?'أحسنت! انتهت الجلسة':N[p.k];
+  $('cd').textContent=fm(Math.ceil(left));
+  $('nx').textContent=done?'٣٠ دقيقة مكتملة':(P[i+1]?'التالي: '+N[P[i+1].k]:'المرحلة الأخيرة');
+  const f=1-left/D;arc.style.strokeDasharray=(G*f)+' '+C;arc.style.opacity=f>.004?1:0;nd.style.transform=`rotate(${-135+270*f}deg)`;
+  $('el').textContent=fm(e);$('rm').textContent=fm(Math.ceil(T-e));$('sg').textContent=(i+1)+'/'+P.length;
+}
+
+let wl;
+async function lock(){try{wl=await navigator.wakeLock?.request('screen')}catch(e){}}
+
+function seek(t){base=t;if(run){if(useClock)t0=Date.now();else au.currentTime=t}}
+
+function toggle(){
+  if(run){base=now();run=false;au.pause();window.Android?.stop();$('go').textContent='استمرار';wl?.release?.();draw();return}
+  if(base>=T)base=0;
+  const key=$('tick').checked;
+  if(built!==key){$('msg').textContent='جارٍ تجهيز الصوت…';if(au.src)URL.revokeObjectURL(au.src);au.src=track(key);built=key}
+  if(au.readyState<1){const b0=base;au.addEventListener('loadedmetadata',()=>{au.currentTime=b0},{once:true})}else au.currentTime=base;run=true;useClock=false;t0=Date.now();
+  au.play().then(()=>{$('msg').textContent='الصوت يعمل، يمكنك قفل الشاشة';media()})
+    .catch(()=>{useClock=true;base=au.currentTime||base;t0=Date.now();$('msg').textContent='تعذّر تشغيل الصوت. المؤقت يعمل لكن أبقِ الشاشة مفتوحة.'});
+  $('go').textContent='إيقاف مؤقت';window.Android?.start();lock();draw();
+}
+$('go').onclick=toggle;
+$('sk').onclick=()=>{const i=idx(now());seek(P[i+1]?P[i+1].a:T-0.01);draw()};
+$('rs').onclick=()=>{run=false;au.pause();window.Android?.stop();base=0;last=-1;$('go').textContent='ابدأ';wl?.release?.();draw()};
+$('tick').onchange=()=>{if(run){const e=now();toggle();base=e;toggle()}};
+au.onended=()=>draw();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run)lock()});
+if(base>0&&base<T)$('go').textContent='استمرار';
+
+/* session log */
+const AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const DN=['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+const wkStart=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-x.getDay());return x};
+let LOG=[],col=null;
+function lsGet(){try{return JSON.parse(localStorage.getItem('walk-log')||'[]')}catch(e){return []}}
+function lsSet(){try{localStorage.setItem('walk-log',JSON.stringify(LOG))}catch(e){}}
+function render(){
+  const today=new Date(),ws=wkStart(today),byDay={};
+  LOG.forEach(r=>byDay[r.day]=(byDay[r.day]||0)+1);
+  let h='',cnt=0;
+  for(let i=0;i<7;i++){const d=new Date(ws);d.setDate(ws.getDate()+i);const k=ymd(d),n=byDay[k]||0;cnt+=n;
+    h+=`<div class="${n?'on':''} ${k==ymd(today)?'td':''}">${DN[i]}<b>${n?'✓':AD(d.getDate())}</b></div>`}
+  $('wk').innerHTML=h;
+  $('wkc').textContent=AD(cnt)+' من ٤ هذا الأسبوع'+(cnt>=4?' ✓':'');
+  $('wkb').style.width=Math.min(100,cnt*25)+'%';
+  const perWk={};LOG.forEach(r=>{const k=ymd(wkStart(new Date(r.day+'T12:00')));perWk[k]=(perWk[k]||0)+1});
+  let st=0,w=new Date(ws);if((perWk[ymd(w)]||0)<4)w.setDate(w.getDate()-7);
+  while((perWk[ymd(w)]||0)>=4){st++;w.setDate(w.getDate()-7)}
+  $('stk').textContent=AD(st);$('tot').textContent=AD(LOG.length);
+  const m=ymd(today).slice(0,7);$('mon').textContent=AD(LOG.filter(r=>r.day.startsWith(m)).length);
+  const L=[...LOG].sort((a,b)=>b.ts-a.ts).slice(0,5);
+  $('hist').innerHTML='';
+  L.forEach(r=>{const li=document.createElement('li'),d=new Date(r.ts),t=document.createElement('span');
+    t.textContent=DN[d.getDay()]+' '+AD(d.getDate())+'/'+AD(d.getMonth()+1)+' · '+d.toLocaleTimeString('ar',{hour:'numeric',minute:'2-digit'})+(r.manual?' · يدوي':'');
+    const b=document.createElement('button');b.textContent='حذف';b.onclick=()=>logDel(r.id);li.append(t,b);$('hist').append(li)});
+}
+function logSave(manual){
+  const d=new Date(),r={id:'s'+d.getTime(),day:ymd(d),ts:d.getTime(),manual:!!manual};
+  LOG.push(r);render();
+  if(col)col.doc(r.id).set(r).catch(()=>{$('lnote').textContent='تعذّر حفظ الجلسة في السجل، حاول لاحقاً.'});else lsSet();
+}
+function logDel(id){
+  if(!confirmDel(id))return;
+  LOG=LOG.filter(r=>r.id!==id);render();
+  if(col)col.doc(id).delete().catch(()=>{});else lsSet();
+}
+let pend=null;
+function confirmDel(id){if(pend===id){pend=null;return true}pend=id;
+  const btn=[...$('hist').children].find((li,i)=>[...LOG].sort((a,b)=>b.ts-a.ts)[i]?.id===id)?.querySelector('button');
+  if(btn){btn.textContent='تأكيد الحذف';btn.style.color='var(--fast)'}setTimeout(()=>{if(pend===id){pend=null;render()}},3000);return false}
+$('add').onclick=()=>{logSave(true);$('add').textContent='✓ سُجّلت';setTimeout(()=>$('add').textContent='سجّل جلسة اليوم يدوياً',2000)};
+LOG=lsGet();render();
+(async()=>{try{
+  const db=await window.claude?.use?.('db'),user=await window.claude?.use?.('user');
+  if(!db||!user){0;return}
+  const id=await user.id();col=db.collection('data/users/'+id);
+  col.onSnapshot(q=>{const rows=q.docs.map(d=>d.data());
+    if(q.metadata?.fromCache&&!rows.length)return;
+    const local=lsGet().filter(r=>!rows.some(x=>x.id===r.id));
+    LOG=rows.concat(local);render();
+    if(!q.metadata?.fromCache&&local.length){local.forEach(r=>col.doc(r.id).set(r).catch(()=>{}));try{localStorage.removeItem('walk-log')}catch(e){}}
+  },()=>{});
+}catch(e){}})();
+setInterval(draw,250);draw();
+}
+</script>
+</body>
+</html>
