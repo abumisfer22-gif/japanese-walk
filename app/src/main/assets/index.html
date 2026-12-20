@@ -6,7 +6,30 @@
 <title>برنامج المشي الياباني ٣٠ دقيقة</title>
 <link href="fonts/tajawal.css" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0f1838;--bg2:#17224a;--ink:#f4f1ea;--mut:#a9b3d6;--slow:#6f8fff;--fast:#ff3b3f;--line:#26336a}
+:root{color-scheme:dark;--bg:#0f1838;--bg2:#17224a;--ink:#f4f1ea;--mut:#a9b3d6;--slow:#6f8fff;--fast:#ff3b3f;--line:#26336a;--tk1:#7f8bbb;--tk2:#c9cfe6;--tk3:#fff}
+:root[data-t=day]{color-scheme:light;--bg:#eef2f9;--bg2:#fff;--ink:#0f1838;--mut:#5a6478;--slow:#2f5bd8;--fast:#e0262f;--line:#d5dcea;--tk1:#9aa3bd;--tk2:#4a5578;--tk3:#0f1838}
+[data-t=day] body.fast{--bg:#fdeef0}
+[data-t=day] .st-g1{stop-color:#fff}[data-t=day] .st-g2{stop-color:#dde4f2}
+[data-t=day] body.fast .st-g1{stop-color:#fff}[data-t=day] body.fast .st-g2{stop-color:#f9d6da}
+[data-t=day] .bz1{stop-color:#fff}[data-t=day] .bz2{stop-color:#97a3c2}
+[data-t=day] body.fast .bz1{stop-color:#fff}[data-t=day] body.fast .bz2{stop-color:#d68e96}
+[data-t=day] .ag1{stop-color:#14a0e6}[data-t=day] .ag2{stop-color:#4b3cff}
+[data-t=day] body.fast .ag1{stop-color:#ff8a00}[data-t=day] body.fast .ag2{stop-color:#e0262f}
+[data-t=day] #trk{stroke:#0f183814}[data-t=day] #face{stroke-opacity:.15}
+[data-t=day] #ph,[data-t=day] .pre button.on,[data-t=day] body.fast button.go{color:#fff}
+[data-t=day] body.fast #nx{color:#a3323a}[data-t=day] .note{color:#c0262f}
+[data-t=day] #scrim{background:#0f183866}
+#ring circle{fill:none;stroke-width:2.8}
+#ring .b{opacity:.22}
+#ring .s{stroke:var(--slow)}#ring .f{stroke:var(--fast)}
+.dial.pulse{animation:pulse .7s ease-out}
+@keyframes pulse{30%{transform:scale(1.045);filter:drop-shadow(0 0 18px var(--glow,#4fd1ff))}100%{transform:none;filter:none}}
+body.fast .dial{--glow:#ff3b3f}
+#red.hot{opacity:1;animation:hot .5s ease-in-out infinite alternate;filter:drop-shadow(0 0 4px var(--fast))}
+@keyframes hot{to{opacity:.45}}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg);border-radius:12px;padding:3px;gap:3px}
+.seg button{min-height:40px;border-radius:10px;background:transparent;font-size:14px}
+.seg button.on{background:var(--slow);color:#fff}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Tajawal",Tahoma,sans-serif;overflow-x:clip;transition:background .6s}
@@ -46,7 +69,7 @@ h1{white-space:nowrap}.chip i{flex:none}.chip{padding:4px 8px!important;font-siz
 #trk{stroke:#ffffff10}
 #red{stroke:var(--fast);opacity:.3}
 #arc{stroke:url(#ag);stroke-linecap:round}
-.tk line{stroke:#7f8bbb;stroke-width:1}.tk line.md{stroke:#c9cfe6;stroke-width:1.6}.tk line.mj{stroke:#fff;stroke-width:2.8;stroke-linecap:round}
+.tk line{stroke:var(--tk1);stroke-width:1}.tk line.md{stroke:var(--tk2);stroke-width:1.6}.tk line.mj{stroke:var(--tk3);stroke-width:2.8;stroke-linecap:round}
 .tk text{fill:var(--ink);font:700 14px "Tajawal",sans-serif;text-anchor:middle;dominant-baseline:central}
 #nd{transform-origin:100px 100px;transition:transform .3s linear}
 .st-g1{stop-color:#22306a}.st-g2{stop-color:#060a1f}
@@ -67,11 +90,7 @@ button{font:inherit;font-weight:500;min-height:48px;border-radius:14px;font-size
 button.go{background:var(--fast);color:#fff;font-size:16px;font-weight:700}
 body.fast button.go{background:var(--ink);color:#2a0f1c}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.tl{display:flex;height:14px;gap:3px;position:relative}
-.tl i{flex:1;border-radius:4px;background:var(--slow);opacity:.35}
-.tl i.f{background:var(--fast)}
-.tl i.done{opacity:1}.tl i.now{opacity:1;outline:2px solid var(--ink);outline-offset:1px}
-.ax{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:-4px}
+.ax{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}
 .ax b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
 .opt{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--mut);font-size:13px}
 .opt label{display:flex;align-items:center;gap:6px}
@@ -81,7 +100,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 details{font-size:13px;color:var(--mut)}
 summary{cursor:pointer;color:var(--ink);min-height:32px}
 details p{margin:4px 0}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .log{background:var(--bg2);border-radius:16px;padding:12px;display:grid;gap:8px}
 .lh{display:flex;justify-content:space-between;align-items:baseline}
 .lh h2{font-size:16px;margin:0}.lh span{color:var(--mut);font-size:13px}
@@ -113,6 +132,8 @@ details p{margin:4px 0}
   <div class="row"><span class="lb"><i class="dot f"></i>مشي سريع</span><button class="st" data-k="fast" data-d="-30">−</button><b id="vfast"></b><button class="st" data-k="fast" data-d="30">+</button></div>
   <div class="row"><span class="lb"><i class="dot t"></i>مدة الجلسة</span><button class="st" data-k="total" data-d="-300">−</button><b id="vtotal"></b><button class="st" data-k="total" data-d="300">+</button></div>
   <div class="pre" id="pre"></div>
+  <div class="row1"><span class="lb">الألوان</span></div>
+  <div class="seg" id="thm"><button data-t="auto">تلقائي</button><button data-t="day">نهاري</button><button data-t="night">ليلي</button></div>
   <div class="opt">
     <label><input type="checkbox" id="tick" checked> عدّ تنازلي صوتي قبل كل مرحلة</label>
     <label><input type="checkbox" id="vib" checked> اهتزاز</label>
@@ -134,7 +155,8 @@ details p{margin:4px 0}
       <filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-opacity=".7"/></filter>
     </defs>
     <circle cx="100" cy="100" r="99.5" fill="url(#bz)"/>
-    <circle cx="100" cy="100" r="95.5" fill="url(#fg)" stroke="#000" stroke-opacity=".5"/>
+    <g id="ring" transform="rotate(-90 100 100)"></g>
+    <circle id="face" cx="100" cy="100" r="94.5" fill="url(#fg)" stroke="#000" stroke-opacity=".5"/>
     <circle cx="100" cy="100" r="66" fill="none" stroke="#ffffff08" stroke-width="1"/>
     <circle id="trk" cx="100" cy="100" r="85" transform="rotate(135 100 100)"/>
     <circle id="red" cx="100" cy="100" r="85" transform="rotate(135 100 100)"/>
@@ -153,7 +175,6 @@ details p{margin:4px 0}
   <button id="rs">إعادة</button>
 </div>
 
-<div class="tl" id="tl"></div>
 <div class="ax"><span>مضى <b id="el">00:00</b></span><span>المرحلة <b id="sg">1/10</b></span><span>متبقٍ <b id="rm">30:00</b></span></div>
 
 <p id="msg">يعمل والشاشة مقفلة ومع يوتيوب. الصوت يتبع مستوى صوت المنبّه.</p>
@@ -191,7 +212,7 @@ const fm=s=>{s=Math.max(0,s|0);return String(s/60|0).padStart(2,'0')+':'+String(
 
 /* settings */
 const LIM={slow:[30,900],fast:[30,900],total:[300,7200]};
-let cfg={slow:180,fast:180,total:1800,tick:true,vib:true};
+let cfg={slow:180,fast:180,total:1800,tick:true,vib:true,theme:'auto'};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('walk-cfg')||'{}'))}catch(e){}
 const PRE=[['3·3 · ٣٠ د',180,180,1800],['2·2 · ٢٠ د',120,120,1200],['5·3 · ٣٠ د',300,180,1800],['3·3 · ٤٥ د',180,180,2700]];
 
@@ -234,6 +255,7 @@ function showCfg(){
   PRE.forEach(([t,a,b,c])=>{const x=document.createElement('button');[MIN(a)+' بطيء',MIN(b)+' سريع',MIN(c)+' د'].forEach(t=>{const y=document.createElement('span');y.textContent=t;x.append(y)});
     x.className=cfg.slow==a&&cfg.fast==b&&cfg.total==c?'on':'';x.disabled=lockd;x.onclick=()=>{Object.assign(cfg,{slow:a,fast:b,total:c});saveCfg()};$('pre').append(x)});
   $('tick').checked=cfg.tick;$('vib').checked=cfg.vib;
+  document.querySelectorAll('#thm button').forEach(b=>b.classList.toggle('on',b.dataset.t==cfg.theme));
   if(A&&A.batteryOk){const ok=A.batteryOk();$('bat').hidden=ok}
 }
 function saveCfg(){try{localStorage.setItem('walk-cfg',JSON.stringify(cfg))}catch(e){}E.config();S=E.state();showCfg();draw()}
@@ -244,21 +266,34 @@ const tog=o=>{$('cfg').hidden=!o;$('scrim').hidden=!o;$('cfgb').setAttribute('ar
 $('cfgb').onclick=()=>{tog($('cfg').hidden);showCfg()};
 $('cfgok').onclick=()=>tog(false);$('scrim').onclick=()=>tog(false);$('gear').onclick=()=>{tog(true);showCfg()};
 $('bat').onclick=()=>A?.askBattery();
+function theme(){const h=new Date().getHours(),t=cfg.theme=='auto'?(h>=6&&h<18?'day':'night'):cfg.theme;
+  if(document.documentElement.dataset.t!==t){document.documentElement.dataset.t=t;try{A?.bars?.(t=='day'?'#eef2f9':'#0f1838',t=='day')}catch(e){}}}
+document.querySelectorAll('#thm button').forEach(b=>b.onclick=()=>{cfg.theme=b.dataset.t;try{localStorage.setItem('walk-cfg',JSON.stringify(cfg))}catch(e){}theme();showCfg()});
+theme();setInterval(theme,60000);
+/* session ring around the gauge: one segment per phase, filled as the session goes */
+const RR=97.2,RC=2*Math.PI*RR;let ring=[];
+function buildRing(P,T){const g=$('ring');g.innerHTML='';ring=P.map(p=>{const a=p.a/T*RC,l=Math.max(.5,p.len/T*RC-(P.length>1?1.2:0));
+  const mk=c=>{const e=document.createElementNS('http://www.w3.org/2000/svg','circle');e.setAttribute('cx',100);e.setAttribute('cy',100);e.setAttribute('r',RR);e.setAttribute('class',c+' '+p.k);g.append(e);return e};
+  const b=mk('b');b.style.strokeDasharray=`0 ${a} ${l} ${RC}`;return{e:mk('p'),a,l,pa:p.a,len:p.len}})}
+function fillRing(e){ring.forEach(r=>{const d=Math.max(0,Math.min(1,(e-r.pa)/r.len))*r.l;r.e.style.strokeDasharray=`0 ${r.a} ${d} ${RC}`})}
+let lastPh=-1;
 
 let wasRun=null;
 function draw(){
   S=E.state();
   const c={slow:S.slow,fast:S.fast,total:S.total},k=c.slow+'/'+c.fast+'/'+c.total;
-  if(k!=key){key=k;P=phases(c);$('tl').innerHTML=P.map(p=>`<i class="${p.k}" style="flex:${p.len}"></i>`).join('');bars=[...document.querySelectorAll('.tl i')];
+  if(k!=key){key=k;P=phases(c);buildRing(P,c.total);lastPh=-1;
     showCfg()}
   let e=S.el/1000;const done=S.fin||e>=c.total;if(done)e=c.total;
   const i=idx(P,Math.min(e,c.total-.001)),p=P[i];
   gauge(p.len);
-  bars.forEach((l,j)=>{l.classList.toggle('done',j<i||done);l.classList.toggle('now',j===i&&!done)});
+  fillRing(e);
+  if(i!==lastPh){if(lastPh>=0&&S.run){const d=document.querySelector('.dial');d.classList.remove('pulse');void d.offsetWidth;d.classList.add('pulse');nd.style.transition='transform .7s cubic-bezier(.3,1.6,.5,1)';setTimeout(()=>nd.style.transition='',800)}lastPh=i}
   document.body.classList.toggle('fast',p.k=='f'&&!done);
   const left=done?0:p.a+p.len-e;
   $('ph').textContent=done?'أحسنت! انتهت الجلسة':N[p.k];
   $('cd').textContent=fm(Math.ceil(left));
+  $('red').classList.toggle('hot',S.run&&!done&&left<=3.05);
   $('nx').textContent=done?MIN(c.total)+' دقيقة مكتملة':(P[i+1]?'التالي: '+N[P[i+1].k]+' '+MIN(P[i+1].len)+' د':'المرحلة الأخيرة');
   const f=done?1:1-left/p.len;arc.style.strokeDasharray=(G*f)+' '+C;arc.style.opacity=f>.004?1:0;nd.style.transform=`rotate(${-135+270*f}deg)`;
   $('el').textContent=fm(e);$('rm').textContent=fm(Math.ceil(c.total-e));$('sg').textContent=(i+1)+'/'+P.length;

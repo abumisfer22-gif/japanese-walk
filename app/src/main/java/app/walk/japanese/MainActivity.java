@@ -4,11 +4,13 @@ import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.PowerManager;
 import android.provider.Settings;
+import android.view.View;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -90,6 +92,21 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void pause() { runOnUiThread(() -> { Engine.I.pause(); service(WalkService.SYNC); }); }
         @JavascriptInterface public void skip() { runOnUiThread(() -> { Engine.I.skip(); if (Engine.I.running || Engine.I.base > 0) service(WalkService.SYNC); }); }
         @JavascriptInterface public void reset() { runOnUiThread(() -> { Engine.I.reset(); stopService(new Intent(MainActivity.this, WalkService.class)); }); }
+
+        @JavascriptInterface public void bars(String hex, boolean light) {
+            runOnUiThread(() -> {
+                try {
+                    int c = Color.parseColor(hex);
+                    getWindow().setStatusBarColor(c);
+                    getWindow().setNavigationBarColor(c);
+                    web.setBackgroundColor(c);
+                    View d = getWindow().getDecorView();
+                    int f = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                    int v = d.getSystemUiVisibility();
+                    d.setSystemUiVisibility(light ? v | f : v & ~f);
+                } catch (Exception ignored) {}
+            });
+        }
 
         @JavascriptInterface public boolean batteryOk() {
             PowerManager pm = getSystemService(PowerManager.class);
