@@ -7,6 +7,8 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.PowerManager;
+import android.provider.Settings;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -60,27 +62,47 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        stopService(new Intent(this, WalkService.class));
         web.destroy();
         super.onDestroy();
     }
 
-    /* Keep the WebView running while the screen is off: never call web.onPause(). */
+    private void service(String action) {
+        Intent i = new Intent(this, WalkService.class).setAction(action);
+        try {
+            if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
+        } catch (Exception ignored) {}
+    }
 
+    /* The page only shows the state; the timer runs in Engine/WalkService. */
     private class Bridge {
-        @JavascriptInterface
-        public void start() {
+        @JavascriptInterface public String state() { return Engine.I.state(); }
+        @JavascriptInterface public String takeDone() { return Engine.takeDone(MainActivity.this); }
+        @JavascriptInterface public void config(int slow, int fast, int total, boolean tick, boolean vib) { Engine.I.config(slow, fast, total, tick, vib); }
+
+        @JavascriptInterface public void start() {
             runOnUiThread(() -> {
                 if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
                     requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
-                Intent i = new Intent(MainActivity.this, WalkService.class);
-                if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
+                Engine.I.start();
+                service(WalkService.SYNC);
             });
         }
+        @JavascriptInterface public void pause() { runOnUiThread(() -> { Engine.I.pause(); service(WalkService.SYNC); }); }
+        @JavascriptInterface public void skip() { runOnUiThread(() -> { Engine.I.skip(); if (Engine.I.running || Engine.I.base > 0) service(WalkService.SYNC); }); }
+        @JavascriptInterface public void reset() { runOnUiThread(() -> { Engine.I.reset(); stopService(new Intent(MainActivity.this, WalkService.class)); }); }
 
-        @JavascriptInterface
-        public void stop() {
-            runOnUiThread(() -> stopService(new Intent(MainActivity.this, WalkService.class)));
+        @JavascriptInterface public boolean batteryOk() {
+            PowerManager pm = getSystemService(PowerManager.class);
+            return pm.isIgnoringBatteryOptimizations(getPackageName());
+        }
+        @JavascriptInterface public void askBattery() {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName())));
+                } catch (Exception e) {
+                    try { startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); } catch (Exception ignored) {}
+                }
+            });
         }
     }
 }
