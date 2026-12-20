@@ -16,7 +16,16 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px}
 h1{font-size:19px;font-weight:700;margin:0;line-height:1.2}
 .chips{display:flex;gap:5px;white-space:nowrap;background:none;border:0;padding:0;min-height:44px;color:var(--ink);font:inherit;cursor:pointer;align-items:center}
 .chip b{font-weight:700}
-#cfg{background:var(--bg2);border-radius:16px;padding:12px;display:grid;gap:10px}
+h1{white-space:nowrap}.chip i{flex:none}.chip{padding:4px 8px!important;font-size:11.5px!important}
+#cfg{position:fixed;left:0;right:0;bottom:0;z-index:10;max-width:520px;margin:auto;max-height:88vh;overflow:auto;background:var(--bg2);border-radius:22px 22px 0 0;padding:10px 16px 20px;display:grid;gap:12px;box-shadow:0 -10px 40px #0009;animation:up .25s ease-out}
+#cfg[hidden]{display:none}
+#cfg h2{font-size:16px;margin:0;text-align:center}
+#cfg .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto}
+#scrim{position:fixed;inset:0;z-index:9;background:#000a}
+@keyframes up{from{transform:translateY(100%)}}
+.hb{display:flex;align-items:center;gap:4px}
+#gear{width:44px;height:44px;min-height:44px;padding:0;border-radius:12px;background:var(--bg2);display:grid;place-items:center}
+#gear svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.8}
 #cfg .row{display:grid;grid-template-columns:minmax(0,1fr) 44px 64px 44px;align-items:center;gap:8px}
 #cfg .row b{text-align:center;font-size:18px}
 .lb{display:flex;align-items:center;gap:8px;font-size:15px}
@@ -92,10 +101,14 @@ details p{margin:4px 0}
 <body>
 <main>
 <header><h1>المشي الياباني</h1>
-  <button class="chips" id="cfgb" aria-expanded="false" aria-controls="cfg"><span class="chip"><i></i><b id="cs">٣</b> بطيء</span><span class="chip f"><i></i><b id="cf">٣</b> سريع</span><span class="chip t"><i></i><b id="ct">٣٠</b> د</span></button>
+  <div class="hb"><button class="chips" id="cfgb" aria-expanded="false" aria-controls="cfg"><span class="chip"><i></i><b id="cs">٣</b><span>بطيء</span></span><span class="chip f"><i></i><b id="cf">٣</b><span>سريع</span></span><span class="chip t"><i></i><b id="ct">٣٠</b><span>د</span></span></button>
+  <button id="gear" aria-label="الإعدادات" aria-controls="cfg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 </header>
 
-<section id="cfg" hidden>
+<div id="scrim" hidden></div>
+<section id="cfg" hidden role="dialog" aria-label="الإعدادات">
+  <div class="grab"></div>
+  <h2>الإعدادات</h2>
   <div class="row"><span class="lb"><i class="dot s"></i>مشي بطيء</span><button class="st" data-k="slow" data-d="-30">−</button><b id="vslow"></b><button class="st" data-k="slow" data-d="30">+</button></div>
   <div class="row"><span class="lb"><i class="dot f"></i>مشي سريع</span><button class="st" data-k="fast" data-d="-30">−</button><b id="vfast"></b><button class="st" data-k="fast" data-d="30">+</button></div>
   <div class="row"><span class="lb"><i class="dot t"></i>مدة الجلسة</span><button class="st" data-k="total" data-d="-300">−</button><b id="vtotal"></b><button class="st" data-k="total" data-d="300">+</button></div>
@@ -227,9 +240,9 @@ function saveCfg(){try{localStorage.setItem('walk-cfg',JSON.stringify(cfg))}catc
 document.querySelectorAll('.st').forEach(b=>b.onclick=()=>{const k=b.dataset.k,[lo,hi]=LIM[k];cfg[k]=Math.min(hi,Math.max(lo,cfg[k]+ +b.dataset.d));saveCfg()});
 $('tick').onchange=()=>{cfg.tick=$('tick').checked;saveCfg()};
 $('vib').onchange=()=>{cfg.vib=$('vib').checked;saveCfg()};
-const tog=o=>{$('cfg').hidden=!o;$('cfgb').setAttribute('aria-expanded',o)};
+const tog=o=>{$('cfg').hidden=!o;$('scrim').hidden=!o;$('cfgb').setAttribute('aria-expanded',o)};
 $('cfgb').onclick=()=>{tog($('cfg').hidden);showCfg()};
-$('cfgok').onclick=()=>tog(false);
+$('cfgok').onclick=()=>tog(false);$('scrim').onclick=()=>tog(false);$('gear').onclick=()=>{tog(true);showCfg()};
 $('bat').onclick=()=>A?.askBattery();
 
 let wasRun=null;
